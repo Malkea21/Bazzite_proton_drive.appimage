@@ -1,0 +1,13 @@
+#!/bin/bash
+HERE="$(dirname "$(readlink -f "${0}")")"
+
+# Configure paths for bundled binaries and libraries
+export PATH="${HERE}/usr/bin:${PATH}"
+export LD_LIBRARY_PATH="${HERE}/usr/lib:${LD_LIBRARY_PATH}"
+
+# CRITICAL: Tell PyGObject where to find the bundled GTK4 namespace definitions
+export GI_TYPELIB_PATH="${HERE}/usr/lib/girepository-1.0:${GI_TYPELIB_PATH}"
+export XDG_DATA_DIRS="${HERE}/usr/share:${XDG_DATA_DIRS}"
+
+# Launch using the self-contained environment
+exec "${HERE}/usr/bin/python" "${HERE}/usr/share/protondrive/main.py" "$@"
